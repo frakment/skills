@@ -6,7 +6,7 @@ Provider-neutral Markdown instructions for AI agents using Frakment.
 
 | Skill            | Purpose                                                          |
 | :--------------- | :--------------------------------------------------------------- |
-| `frakment-usage` | Discover, inspect, and install Frakment web and Expo components. |
+| `frakment-usage` | Discover, inspect, and install Frakment React components. |
 
 Load a skill directly from [the source file](./skills/frakment-usage/SKILL.md).
 
@@ -38,7 +38,9 @@ Published skill files are deployed from [`frakment/ui`](https://github.com/frakm
 
 When a change also alters the site's usage guidance, update the [Skills documentation](https://github.com/frakment/ui/blob/main/apps/web/content/docs/utilities/skills.mdx).
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full contribution workflow, package validation, release guidance, and how to publish skill updates through the UI repository.
+See the [contribution guide](https://github.com/frakment/skills/blob/main/CONTRIBUTING.md) for the full contribution workflow, package validation, release guidance, and how to publish skill updates through the UI repository.
+
+Community support and behavior reports follow the [Frakment Support guide](https://github.com/frakment/.github/blob/main/SUPPORT.md) and [Code of Conduct](https://github.com/frakment/.github/blob/main/CODE_OF_CONDUCT.md). For vulnerability reports, see the [Skills security policy](https://github.com/frakment/skills/blob/main/SECURITY.md).
 
 ## License
 

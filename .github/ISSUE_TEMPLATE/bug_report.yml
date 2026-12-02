@@ -1,0 +1,64 @@
+name: Skills Bug Report
+description: Report incorrect or unexpected Frakment Skills guidance.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include private prompts, credentials, or confidential project data.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the skill guidance that was incorrect or unexpected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the skill name and a minimal, redacted prompt or workflow.
+    validations:
+      required: true
+
+  - type: input
+    id: skill-name
+    attributes:
+      label: Skill name
+      placeholder: frakment-usage
+    validations:
+      required: true
+
+  - type: input
+    id: package-version
+    attributes:
+      label: "@frakment/skills package version, if known"
+      placeholder: "<version>"
+    validations:
+      required: false
+
+  - type: input
+    id: ai-client
+    attributes:
+      label: AI client and version, if applicable
+      placeholder: Visual Studio Code ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant context
+      description: Remove secrets, personal information, and private project details.
+    validations:
+      required: false
