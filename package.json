@@ -1,6 +1,7 @@
 {
   "name": "@frakment/skills",
   "version": "1.0.0",
+  "type": "module",
   "description": "Provider-neutral agent skills for the Frakment component registry",
   "homepage": "https://github.com/frakment/skills#readme",
   "bugs": {
@@ -19,12 +20,15 @@
   ],
   "scripts": {
     "changeset": "changeset",
-    "check": "node scripts/validate-skills.mjs",
+    "check": "tsc && node .tmp/validate-skills.js",
     "release": "changeset publish",
-    "version:packages": "changeset version && node scripts/sync-skill-versions.mjs"
+    "typecheck": "tsc --noEmit",
+    "version:packages": "changeset version && tsc && node .tmp/sync-skill-versions.js"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3"
+    "@changesets/cli": "^3.0.3",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@12.14.0"
 }
