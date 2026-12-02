@@ -5,12 +5,33 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+type JsonRecord = Record<string, unknown>;
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const skillsDir = path.join(root, 'skills');
 const pkgPath = path.join(root, 'package.json');
 
-function parseFrontmatter(source, filePath) {
+function isRecord(value: unknown): value is JsonRecord {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function errorMessage(error: unknown): string {
+  if (!(error instanceof Error)) {
+    return String(error);
+  }
+
+  const stderr = 'stderr' in error ? error.stderr : undefined;
+  if (typeof stderr === 'string' && stderr.length > 0) {
+    return stderr;
+  }
+  if (Buffer.isBuffer(stderr) && stderr.length > 0) {
+    return stderr.toString('utf8');
+  }
+  return error.message;
+}
+
+function parseFrontmatter(source: string, filePath: string): Record<string, string> {
   const lines = source.split(/\r?\n/);
   if (lines[0]?.trim() !== '---') {
     throw new Error(`${filePath}: frontmatter must start with "---"`);
@@ -19,7 +40,7 @@ function parseFrontmatter(source, filePath) {
   if (end === -1) {
     throw new Error(`${filePath}: frontmatter is not closed with "---"`);
   }
-  const fields = {};
+  const fields: Record<string, string> = {};
   for (let i = 1; i < end; i++) {
     const line = lines[i];
     const idx = line.indexOf(':');
@@ -33,8 +54,8 @@ function parseFrontmatter(source, filePath) {
   return fields;
 }
 
-function checkPackedFiles(expectedRelativePath) {
-  let packOutput;
+function checkPackedFiles(expectedRelativePath: string): void {
+  let packOutput: string;
   try {
     packOutput = execSync('npm pack --dry-run --json', {
       cwd: root,
@@ -42,11 +63,20 @@ function checkPackedFiles(expectedRelativePath) {
       stdio: ['ignore', 'pipe', 'pipe'],
       env: { ...process.env, npm_config_loglevel: 'silent' },
     });
-  } catch (e) {
-    throw new Error(`Failed to run npm pack --dry-run: ${e.stderr || e.message}`);
+  } catch (error: unknown) {
+    throw new Error(`Failed to run npm pack --dry-run: ${errorMessage(error)}`);
   }
-  const parsed = JSON.parse(packOutput);
-  const files = (Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0])?.files?.map((f) => f.path) ?? [];
+  const parsed: unknown = JSON.parse(packOutput);
+  const packResult = Array.isArray(parsed)
+    ? parsed[0]
+    : isRecord(parsed)
+      ? Object.values(parsed)[0]
+      : undefined;
+  const fileEntries =
+    isRecord(packResult) && Array.isArray(packResult.files) ? packResult.files : [];
+  const files = fileEntries.flatMap((entry) =>
+    isRecord(entry) && typeof entry.path === 'string' ? [entry.path] : []
+  );
   if (!files.includes(expectedRelativePath)) {
     throw new Error(
       `File "${expectedRelativePath}" is missing from the npm pack output. ` +
@@ -56,8 +86,11 @@ function checkPackedFiles(expectedRelativePath) {
 }
 
 async function main() {
-  const pkg = JSON.parse(await readFile(pkgPath, 'utf8'));
-  const packageVersion = pkg.version;
+  const packageMetadata: unknown = JSON.parse(await readFile(pkgPath, 'utf8'));
+  if (!isRecord(packageMetadata) || typeof packageMetadata.version !== 'string') {
+    throw new Error(`${pkgPath}: package.json must contain a string version`);
+  }
+  const packageVersion = packageMetadata.version;
 
   const entries = await readdir(skillsDir, { withFileTypes: true });
   const skillDirs = entries.filter((e) => e.isDirectory());
@@ -75,11 +108,11 @@ async function main() {
     }
 
     const source = await readFile(skillFile, 'utf8');
-    let fm;
+    let fm: Record<string, string>;
     try {
       fm = parseFrontmatter(source, skillFile);
-    } catch (e) {
-      console.error(`x ${e.message}`);
+    } catch (error: unknown) {
+      console.error(`x ${errorMessage(error)}`);
       hasError = true;
       continue;
     }
@@ -110,8 +143,8 @@ async function main() {
     try {
       checkPackedFiles(relative);
       console.log(`ok ${relative}`);
-    } catch (e) {
-      console.error(`x ${e.message}`);
+    } catch (error: unknown) {
+      console.error(`x ${errorMessage(error)}`);
       hasError = true;
     }
 
@@ -137,7 +170,7 @@ async function main() {
   console.log('\nAll skills passed validation.');
 }
 
-main().catch((e) => {
-  console.error(`Unexpected error: ${e.message}`);
+main().catch((error: unknown) => {
+  console.error(`Unexpected error: ${errorMessage(error)}`);
   process.exit(1);
 });

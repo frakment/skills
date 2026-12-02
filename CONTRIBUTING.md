@@ -16,10 +16,12 @@ When a change also affects the usage guidance shown on the site, update the [Ski
 
 Edit the source files under `skills/` and keep the instructions accurate for Frakment features that ship today.
 
-Validate the package with npm:
+Validate the package and its TypeScript maintainer scripts with npm:
 
 ```bash
 npm ci
+npm run typecheck
+npm run check
 npm pack --dry-run
 ```
 
@@ -27,6 +29,8 @@ Or use pnpm:
 
 ```bash
 pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm check
 pnpm pack --dry-run
 ```
 

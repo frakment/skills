@@ -3,8 +3,19 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+type JsonRecord = Record<string, unknown>;
+
+function isRecord(value: unknown): value is JsonRecord {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const packageJson = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+const packagePath = path.join(root, 'package.json');
+const packageMetadata: unknown = JSON.parse(await readFile(packagePath, 'utf8'));
+if (!isRecord(packageMetadata) || typeof packageMetadata.version !== 'string') {
+  throw new Error(`${packagePath}: package.json must contain a string version`);
+}
+const packageVersion = packageMetadata.version;
 const skillsDir = path.join(root, 'skills');
 const skillDirs = (await readdir(skillsDir, { withFileTypes: true })).filter((entry) =>
   entry.isDirectory()
@@ -32,6 +43,6 @@ for (const dir of skillDirs) {
     throw new Error(`${filePath}: missing frontmatter version`);
   }
 
-  lines[versionIndex] = `version: ${packageJson.version}`;
+  lines[versionIndex] = `version: ${packageVersion}`;
   await writeFile(filePath, lines.join(newline), 'utf8');
 }
