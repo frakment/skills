@@ -4,8 +4,8 @@ Provider-neutral Markdown instructions for AI agents using Frakment.
 
 ## Available skills
 
-| Skill            | Purpose                                                          |
-| :--------------- | :--------------------------------------------------------------- |
+| Skill            | Purpose                                                   |
+| :--------------- | :-------------------------------------------------------- |
 | `frakment-usage` | Discover, inspect, and install Frakment React components. |
 
 Load a skill directly from [the source file](./skills/frakment-usage/SKILL.md).

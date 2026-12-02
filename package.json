@@ -19,9 +19,9 @@
   ],
   "scripts": {
     "changeset": "changeset",
+    "check": "node scripts/validate-skills.mjs",
     "release": "changeset publish",
-    "version:packages": "changeset version",
-    "check": "node scripts/validate-skills.mjs"
+    "version:packages": "changeset version"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3"
