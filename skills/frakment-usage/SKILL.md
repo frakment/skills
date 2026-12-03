@@ -81,7 +81,7 @@ The MCP tools are:
 - `list_components` lists all web components.
 - `search_components({ query })` searches web component names and descriptions.
 - `view_component({ name })` returns a web component's source and dependencies.
-- `get_install_command({ name })` formats a CLI command and does not validate the name.
+- `get_install_command({ name })` validates the component name and formats a CLI command.
 - `list_scenarios` lists the available compositions.
 - `compose({ scenario })` returns curated component names, an install command, and a dependency note.
 
@@ -113,12 +113,12 @@ Use the registry index to find a component. <!-- context-drift-ignore-next-line 
 
 4. **Fallback** to the JSON files only when the CLI is unavailable.
 
-   Fetch each registry dependency recursively, write every file to its declared path, decode base64 assets when indicated, and install the listed npm dependencies with the project's package manager.
+   Fetch each registry dependency recursively, verify every declared path is relative to the project root and does not traverse parent directories, reject symlinks that resolve outside the project, write every file to its declared path, decode base64 assets when indicated, and install the listed npm dependencies with the project's package manager.
 
 ## Constraints
 
 - **Never guess component names.** Use the registry index.
-- **Verify before suggesting commands.** MCP's `get_install_command` formats a command and does not validate the component name.
+- **Verify before suggesting commands.** Use `list_components` to choose a component name before requesting an install command.
 - **Respect registry dependencies.** The CLI handles recursive dependency ordering.
 - **Do not claim MCP installed anything.** It only returns information and commands.
 - **Preserve source accurately.** Do not omit files or silently alter fetched component code.
