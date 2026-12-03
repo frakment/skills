@@ -35,7 +35,7 @@ pnpm pack --dry-run
 
 Use Changesets to version changes to skill content.
 
-Published skill files are deployed from the [Frakment UI repository](https://github.com/frakment/ui) through its `apps/skills-source` submodule, so skill-content changes require a linked UI pull request that updates the submodule pointer.
+Published skill files are deployed from the [Frakment UI repository](https://github.com/frakment/ui) through its `apps/skills-source` submodule, so published skill-content changes require the UI repository's submodule pointer to be updated.
 
 When a change also alters the site's usage guidance, update the [Skills documentation](https://github.com/frakment/ui/blob/main/apps/content/docs/utilities/skills.mdx).
 
