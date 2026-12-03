@@ -67,7 +67,7 @@ If `components.json` does not exist, initialize Frakment in the existing project
 
 For web projects, run `npx frakment@latest init`; web components require React 19 and Tailwind CSS v4.
 
-The CLI and MCP server require Node.js 22.18.0 or newer.
+The CLI and MCP server require Node.js 22.22.2 or newer.
 
 ## MCP compose
 

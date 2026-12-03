@@ -16,7 +16,9 @@ When a change also affects the usage guidance shown on the site, update the [Ski
 
 Edit the source files under `skills/` and keep the instructions accurate for Frakment features that ship today.
 
-Validate the package and its TypeScript maintainer scripts with npm:
+GitHub Actions runs the required checks for pull requests. Running validation locally is optional.
+
+To check locally with npm:
 
 ```bash
 npm ci
@@ -44,9 +46,9 @@ Follow the [Frakment Code of Conduct](https://github.com/frakment/.github/blob/m
 
 Anyone may contribute without joining the GitHub organization.
 
-Contributors without write access can contribute through a fork and pull request. Contributors with write access may push to branches allowed by the repository's GitHub permissions and active branch protection rules.
+Contributors without write access can contribute through a fork and pull request. Contributors with write access may push to branches allowed by the repository's GitHub permissions. Changes to `main` must go through a pull request.
 
-Branch protection requirements apply to everyone; do not bypass required reviews or checks.
+Pull requests to `main` require one approval and any CI checks required by the repository. The same rules apply regardless of contributor role.
 
 See the [Frakment governance guide](https://github.com/frakment/.github/blob/main/GOVERNANCE.md) for organization governance and repository permission principles.
 
@@ -54,7 +56,7 @@ Coordinate the UI documentation or submodule update with the Skills source chang
 
 ## Skill metadata check
 
-Run the skill metadata check before opening a PR:
+The skill metadata check runs in CI. You may also run it locally:
 
 ```bash
 npm run check
