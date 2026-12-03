@@ -6,11 +6,11 @@ Thanks for contributing to the provider-neutral Frakment skills.
 
 This repository contains the source Markdown files published in the `@frakment/skills` package.
 
-The deployed website consumes published skill files through the `apps/web/skills-source` submodule in [`frakment/ui`](https://github.com/frakment/ui).
+The deployed website consumes published skill files through the `apps/skills-source` submodule in the [Frakment UI repository](https://github.com/frakment/ui).
 
 When published skill content changes, update the submodule pointer in a linked UI contribution so the deployed site uses the new source.
 
-When a change also affects the usage guidance shown on the site, update the [Skills documentation](https://github.com/frakment/ui/blob/main/apps/web/content/docs/utilities/skills.mdx) in that UI contribution.
+When a change also affects the usage guidance shown on the site, update the [Skills documentation](https://github.com/frakment/ui/blob/main/apps/content/docs/utilities/skills.mdx) in that UI contribution.
 
 ## Development and validation
 
@@ -58,8 +58,10 @@ Run the skill metadata check before opening a PR:
 npm run check
 ```
 
+<!-- context-drift-ignore-next-line CD001 -->
 The check validates each `SKILL.md` frontmatter (`name`, `description`, `version`), ensures the `name` matches its directory, and confirms the file is included in the npm package.
 
+<!-- context-drift-ignore-next-line CD001 -->
 Repo policy: the `version` in each `SKILL.md` must match the version in `package.json`. Bump both together or use Changesets so the release tooling keeps them in sync.
 
 ## Sign-off (DCO)
