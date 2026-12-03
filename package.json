@@ -1,7 +1,6 @@
 {
   "name": "@frakment/skills",
   "version": "1.0.0",
-  "type": "module",
   "description": "Provider-neutral agent skills for the Frakment component registry",
   "homepage": "https://github.com/frakment/skills#readme",
   "bugs": {
@@ -13,6 +12,7 @@
   },
   "license": "MIT",
   "author": "The Frakment Authors (https://github.com/frakment)",
+  "type": "module",
   "files": [
     "skills",
     "README.md",
