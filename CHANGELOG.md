@@ -1,5 +1,11 @@
 # @frakment/skills
 
+## 1.0.1
+
+### Patch Changes
+
+- f72dfe7: Document safe path validation for registry file installation fallbacks.
+
 ## 1.0.0
 
 ### Major Changes

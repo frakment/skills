@@ -1,7 +1,7 @@
 ---
 name: frakment-usage
 description: Provider-neutral instructions for discovering, inspecting, and installing Frakment React components through HTTP, MCP, or the CLI.
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Frakment Usage
