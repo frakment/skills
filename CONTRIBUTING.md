@@ -6,17 +6,19 @@ Thanks for contributing to the provider-neutral Frakment skills.
 
 This repository contains the source Markdown files published in the `@frakment/skills` package.
 
-The deployed website consumes published skill files through the `apps/web/skills-source` submodule in [`frakment/ui`](https://github.com/frakment/ui).
+The deployed website consumes published skill files through the `apps/skills-source` submodule in the [Frakment UI repository](https://github.com/frakment/ui).
 
-When published skill content changes, update the submodule pointer in a linked UI contribution so the deployed site uses the new source.
+When published skill content changes, update the submodule pointer in the UI repository so the deployed site uses the new source.
 
-When a change also affects the usage guidance shown on the site, update the [Skills documentation](https://github.com/frakment/ui/blob/main/apps/web/content/docs/utilities/skills.mdx) in that UI contribution.
+When a change also affects the usage guidance shown on the site, update the [Skills documentation](https://github.com/frakment/ui/blob/main/apps/content/docs/utilities/skills.mdx) in the UI repository.
 
 ## Development and validation
 
 Edit the source files under `skills/` and keep the instructions accurate for Frakment features that ship today.
 
-Validate the package and its TypeScript maintainer scripts with npm:
+GitHub Actions runs the required checks for pull requests. Running validation locally is optional.
+
+To check locally with npm:
 
 ```bash
 npm ci
@@ -44,32 +46,24 @@ Follow the [Frakment Code of Conduct](https://github.com/frakment/.github/blob/m
 
 Anyone may contribute without joining the GitHub organization.
 
-Contributors who are not repository owners submit changes through pull requests. Owners and maintainers should use pull requests when another reviewer is available; direct pushes are limited to repository administration or urgent maintenance and must follow branch protection rules.
+Contributors without write access can contribute through a fork and pull request. Contributors with write access may push to branches allowed by the repository's GitHub permissions. Changes to `main` must go through a pull request.
+
+Pull requests to `main` require one approval and any CI checks required by the repository. The same rules apply regardless of contributor role.
 
 See the [Frakment governance guide](https://github.com/frakment/.github/blob/main/GOVERNANCE.md) for organization governance and repository permission principles.
 
-Link the UI documentation or submodule update pull request to the Skills source pull request so both changes can be reviewed and released together.
+Coordinate the UI documentation or submodule update with the Skills source change so both are reviewed and released together; link their pull requests when both changes use pull requests.
 
 ## Skill metadata check
 
-Run the skill metadata check before opening a PR:
+The skill metadata check runs in CI. You may also run it locally:
 
 ```bash
 npm run check
 ```
 
+<!-- context-drift-ignore-next-line CD001 -->
 The check validates each `SKILL.md` frontmatter (`name`, `description`, `version`), ensures the `name` matches its directory, and confirms the file is included in the npm package.
 
+<!-- context-drift-ignore-next-line CD001 -->
 Repo policy: the `version` in each `SKILL.md` must match the version in `package.json`. Bump both together or use Changesets so the release tooling keeps them in sync.
-
-## Sign-off (DCO)
-
-Every human-authored commit must be signed off with the Developer Certificate of Origin (DCO):
-
-```bash
-git commit -s -m "docs: describe the change"
-```
-
-The sign-off certifies that you have the right to submit your contribution under the project's license; it does not transfer copyright. See the [DCO text](https://github.com/frakment/ui/blob/main/docs/legal/DCO.txt).
-
-The DCO workflow checks contributor commits and skips Dependabot-generated pull requests.

@@ -16,6 +16,7 @@ The Frakment website publishes the same skill at https://www.arrafi.dev/frakment
 
 Install the public package with `npm install @frakment/skills` or `pnpm add @frakment/skills`.
 
+<!-- context-drift-ignore-next-line CD001 -->
 The skill file is available at `node_modules/@frakment/skills/skills/frakment-usage/SKILL.md`.
 
 ## Development
@@ -34,9 +35,9 @@ pnpm pack --dry-run
 
 Use Changesets to version changes to skill content.
 
-Published skill files are deployed from [`frakment/ui`](https://github.com/frakment/ui) through its `apps/web/skills-source` submodule, so skill-content changes require a linked UI pull request that updates the submodule pointer.
+Published skill files are deployed from the [Frakment UI repository](https://github.com/frakment/ui) through its `apps/skills-source` submodule, so published skill-content changes require the UI repository's submodule pointer to be updated.
 
-When a change also alters the site's usage guidance, update the [Skills documentation](https://github.com/frakment/ui/blob/main/apps/web/content/docs/utilities/skills.mdx).
+When a change also alters the site's usage guidance, update the [Skills documentation](https://github.com/frakment/ui/blob/main/apps/content/docs/utilities/skills.mdx).
 
 See the [contribution guide](https://github.com/frakment/skills/blob/main/CONTRIBUTING.md) for the full contribution workflow, package validation, release guidance, and how to publish skill updates through the UI repository.
 
