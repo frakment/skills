@@ -1,6 +1,6 @@
 {
   "name": "@frakment/skills",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Provider-neutral agent skills for the Frakment component registry",
   "homepage": "https://github.com/frakment/skills#readme",
   "bugs": {
