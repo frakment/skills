@@ -1,5 +1,11 @@
 # @frakment/skills
 
+## 1.0.2
+
+### Patch Changes
+
+- d592c87: Update the minimum Node.js version documented for the CLI and MCP server.
+
 ## 1.0.1
 
 ### Patch Changes
