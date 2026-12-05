@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { parseSkillFrontmatter } from './skill-frontmatter.js';
 
 type JsonRecord = Record<string, unknown>;
 
@@ -29,29 +30,6 @@ function errorMessage(error: unknown): string {
     return stderr.toString('utf8');
   }
   return error.message;
-}
-
-function parseFrontmatter(source: string, filePath: string): Record<string, string> {
-  const lines = source.split(/\r?\n/);
-  if (lines[0]?.trim() !== '---') {
-    throw new Error(`${filePath}: frontmatter must start with "---"`);
-  }
-  const end = lines.findIndex((line, i) => i > 0 && line.trim() === '---');
-  if (end === -1) {
-    throw new Error(`${filePath}: frontmatter is not closed with "---"`);
-  }
-  const fields: Record<string, string> = {};
-  for (let i = 1; i < end; i++) {
-    const line = lines[i];
-    const idx = line.indexOf(':');
-    if (idx === -1) continue;
-    const key = line.slice(0, idx).trim();
-    let value = line.slice(idx + 1).trim();
-    if (value.startsWith('"') && value.endsWith('"')) value = value.slice(1, -1);
-    if (value.startsWith("'") && value.endsWith("'")) value = value.slice(1, -1);
-    fields[key] = value;
-  }
-  return fields;
 }
 
 function checkPackedFiles(expectedRelativePath: string): void {
@@ -108,30 +86,28 @@ async function main() {
     }
 
     const source = await readFile(skillFile, 'utf8');
-    let fm: Record<string, string>;
+    let fm: Record<string, unknown>;
     try {
-      fm = parseFrontmatter(source, skillFile);
+      fm = parseSkillFrontmatter(source, skillFile);
     } catch (error: unknown) {
       console.error(`x ${errorMessage(error)}`);
       hasError = true;
       continue;
     }
 
-    for (const field of ['name', 'description', 'version']) {
-      if (!fm[field] || !String(fm[field]).trim()) {
-        console.error(`x ${skillFile}: missing required field "${field}"`);
-        hasError = true;
-      }
+    if (typeof fm.version !== 'string' || !fm.version.trim()) {
+      console.error(`x ${skillFile}: missing required string field "version"`);
+      hasError = true;
     }
 
-    if (fm.name && fm.name !== dir.name) {
+    if (typeof fm.name === 'string' && fm.name !== dir.name) {
       console.error(
         `x ${skillFile}: name "${fm.name}" does not match directory "${dir.name}"`
       );
       hasError = true;
     }
 
-    if (fm.version && fm.version !== packageVersion) {
+    if (typeof fm.version === 'string' && fm.version !== packageVersion) {
       console.error(
         `x ${skillFile}: version "${fm.version}" does not match package.json "${packageVersion}". ` +
           `Repo policy: skill version must match the package version.`
