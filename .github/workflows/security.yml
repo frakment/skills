@@ -1,0 +1,72 @@
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  codeql:
+    uses: frakment/.github/.github/workflows/codeql-reusable.yml@b8a55247ea3f20e882421ea03aa013681794e6fe
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      security-events: write
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    uses: frakment/.github/.github/workflows/dependency-review-reusable.yml@b8a55247ea3f20e882421ea03aa013681794e6fe
+    permissions:
+      contents: read
+      pull-requests: write
+
+  gitleaks:
+    uses: frakment/.github/.github/workflows/gitleaks-reusable.yml@b8a55247ea3f20e882421ea03aa013681794e6fe
+    permissions:
+      contents: read
+      security-events: write
+
+  osv-scanner:
+    uses: frakment/.github/.github/workflows/osv-scanner-reusable.yml@b8a55247ea3f20e882421ea03aa013681794e6fe
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+  scorecard:
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    uses: frakment/.github/.github/workflows/scorecard-reusable.yml@b8a55247ea3f20e882421ea03aa013681794e6fe
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+      security-events: write
+
+  semgrep:
+    uses: frakment/.github/.github/workflows/semgrep-reusable.yml@b8a55247ea3f20e882421ea03aa013681794e6fe
+    permissions:
+      contents: read
+      security-events: write
+
+  trivy:
+    uses: frakment/.github/.github/workflows/trivy-reusable.yml@b8a55247ea3f20e882421ea03aa013681794e6fe
+    permissions:
+      contents: read
+      security-events: write
+
+  zizmor:
+    uses: frakment/.github/.github/workflows/zizmor-reusable.yml@b8a55247ea3f20e882421ea03aa013681794e6fe
+    permissions:
+      contents: read
+      security-events: write

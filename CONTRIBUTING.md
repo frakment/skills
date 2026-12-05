@@ -63,7 +63,7 @@ npm run check
 ```
 
 <!-- context-drift-ignore-next-line CD001 -->
-The check validates each `SKILL.md` frontmatter (`name`, `description`, `version`), ensures the `name` matches its directory, and confirms the file is included in the npm package.
+The check parses YAML frontmatter and validates the UI builder's `name`, `description`, `metadata`, and trust-tier rules, then checks the repository's required `version`, directory-name match, and npm package contents.
 
 <!-- context-drift-ignore-next-line CD001 -->
 Repo policy: the `version` in each `SKILL.md` must match the version in `package.json`. Bump both together or use Changesets so the release tooling keeps them in sync.

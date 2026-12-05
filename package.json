@@ -22,13 +22,15 @@
     "changeset": "changeset",
     "check": "tsc && node .tmp/validate-skills.js",
     "release": "changeset publish",
+    "test": "tsc && node --test",
     "typecheck": "tsc --noEmit",
     "version:packages": "changeset version && tsc && node .tmp/sync-skill-versions.js"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
     "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.1"
   },
   "packageManager": "pnpm@12.14.0"
 }
