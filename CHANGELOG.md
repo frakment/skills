@@ -1,5 +1,11 @@
 # @frakment/skills
 
+## 1.0.3
+
+### Patch Changes
+
+- 33b8c9d: Use the current CLI command form in component installation instructions.
+
 ## 1.0.2
 
 ### Patch Changes
