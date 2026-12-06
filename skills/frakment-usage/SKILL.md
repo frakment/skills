@@ -100,7 +100,7 @@ The `chat` scenario returns `message` and `avatar` with an install command for `
 
 The `command` component provides searchable grouped options, keyboard navigation, disabled items, selection callbacks, and shortcut labels.
 
-Install it with `npx frakment@latest add command`; the CLI also adds the Dialog component required by `CommandDialog`.
+Install it with `npx frakment add command`; the CLI also adds the Dialog component required by `CommandDialog`.
 
 Read https://www.arrafi.dev/frakment/docs/components/command for the complete API, keyboard behavior, accessibility details, and five usage examples.
 
@@ -117,7 +117,7 @@ Use the registry index to find a component.
 3. **Install** with the CLI from the target project:
 
    ```bash
-   npx frakment@latest add <name>
+   npx frakment add <name>
    ```
 
    The CLI resolves `registryDependencies` recursively and installs npm dependencies automatically.
