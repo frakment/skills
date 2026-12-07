@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { parseSkillFrontmatter } from './skill-frontmatter.js';
+import { parseSkillFrontmatter } from './skill-frontmatter.ts';
 
 type JsonRecord = Record<string, unknown>;
 
