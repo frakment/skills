@@ -17,6 +17,7 @@ export type LintRuleId =
   | 'frontmatter-version-matches-package'
   | 'frontmatter-metadata-object'
   | 'frontmatter-trust-tier'
+  | 'frontmatter-dependencies-valid'
   | 'structure-h1-required'
   | 'structure-when-to-load'
   | 'structure-constraints'
@@ -76,6 +77,7 @@ export const DEFAULT_RULE_SEVERITIES: Record<LintRuleId, RuleSeverity> = {
   'frontmatter-version-matches-package': 'error',
   'frontmatter-metadata-object': 'error',
   'frontmatter-trust-tier': 'error',
+  'frontmatter-dependencies-valid': 'error',
   'structure-h1-required': 'error',
   'structure-when-to-load': 'warn',
   'structure-constraints': 'warn',
@@ -521,6 +523,37 @@ export function lintSkillSource(
                 `Invalid Frakment trust tier "${String(declaredTier)}".`,
                 'Use one of: Verified, Community, Experimental.'
               );
+            }
+          }
+        }
+
+        // dependencies checks
+        const depsLine = findFrontmatterKeyLine(lines, bounds.endLineIndex, 'dependencies');
+        if (parsed.dependencies !== undefined) {
+          if (!Array.isArray(parsed.dependencies)) {
+            pushDiagnostic(
+              'frontmatter-dependencies-valid',
+              depsLine,
+              'Frontmatter "dependencies" must be an array of strings.',
+              'Change `dependencies` to a YAML sequence of skill names.'
+            );
+          } else {
+            for (const dep of parsed.dependencies) {
+              if (typeof dep !== 'string' || !dep.trim()) {
+                pushDiagnostic(
+                  'frontmatter-dependencies-valid',
+                  depsLine,
+                  'Frontmatter "dependencies" must contain only non-empty strings.',
+                  'Remove invalid dependency entries.'
+                );
+              } else if (!SKILL_NAME_PATTERN.test(dep)) {
+                pushDiagnostic(
+                  'frontmatter-dependencies-valid',
+                  depsLine,
+                  `Invalid skill dependency "${dep}". Must match /^[a-z0-9]+(?:-[a-z0-9]+)*$/.`,
+                  `Rename dependency to a valid skill name.`
+                );
+              }
             }
           }
         }

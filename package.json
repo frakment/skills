@@ -21,12 +21,13 @@
   "scripts": {
     "build": "tsc",
     "changeset": "changeset",
-    "check": "tsc && node .tmp/validate-skills.js",
+    "check": "tsc && node --experimental-strip-types scripts/validate-skills.ts",
     "release": "changeset publish",
-    "skills": "node .tmp/skills-cli.js",
-    "test": "tsc && node --test",
+    "skills": "node --experimental-strip-types scripts/skills-cli.ts",
+    "test": "tsc && node --experimental-strip-types --test",
     "typecheck": "tsc --noEmit",
-    "version:packages": "changeset version && tsc && node .tmp/sync-skill-versions.js"
+    "version:packages": "changeset version && tsc && node --experimental-strip-types scripts/sync-skill-versions.ts",
+    "lock": "node --experimental-strip-types scripts/skills-lock.ts"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

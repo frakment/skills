@@ -38,6 +38,20 @@ export function parseSkillFrontmatter(source: string, filePath: string): JsonRec
     throw new Error(`${filePath}: frontmatter metadata must be an object`);
   }
 
+  if (frontmatter.dependencies !== undefined) {
+    if (!Array.isArray(frontmatter.dependencies)) {
+      throw new Error(`${filePath}: frontmatter dependencies must be an array of strings`);
+    }
+    for (const dep of frontmatter.dependencies) {
+      if (typeof dep !== 'string' || !dep.trim()) {
+        throw new Error(`${filePath}: frontmatter dependencies must be non-empty strings`);
+      }
+      if (!skillNamePattern.test(dep)) {
+        throw new Error(`${filePath}: invalid skill dependency "${dep}"`);
+      }
+    }
+  }
+
   const declaredTier = isRecord(frontmatter.metadata)
     ? frontmatter.metadata['dev.frakment/trustTier']
     : undefined;

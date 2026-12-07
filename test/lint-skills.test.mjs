@@ -9,7 +9,7 @@ import {
   lintSkillSource,
   lintSkills,
   loadLintConfig,
-} from '../.tmp/lint-skills.js';
+} from '../scripts/lint-skills.ts';
 
 const VALID_SKILL = `---
 name: sample-skill
@@ -273,7 +273,7 @@ Hello world.`,
     assert.ok(updated.includes('version: 2.1.0'));
     assert.ok(updated.endsWith('\n'));
 
-    const cliPath = path.resolve('.tmp/skills-cli.js');
+    const cliPath = path.resolve('scripts/skills-cli.ts');
     const stdout = execFileSync(
       process.execPath,
       [cliPath, 'lint', 'skills/demo-skill/SKILL.md', '--format', 'json'],

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { parseSkillFrontmatter } from '../.tmp/skill-frontmatter.js';
+import { parseSkillFrontmatter } from '../scripts/skill-frontmatter.ts';
 
 async function fixture(name) {
   return readFile(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
