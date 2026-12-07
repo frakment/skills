@@ -1,0 +1,39 @@
+name: Skills Lint
+
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - '.skillslintrc.json'
+      - 'scripts/**'
+      - '.github/workflows/skills-lint.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build scripts
+        run: pnpm build
+
+      - name: Lint skills
+        run: pnpm skills lint skills/

@@ -31,8 +31,11 @@ Or use pnpm:
 
 ```bash
 pnpm install --frozen-lockfile
+pnpm build
 pnpm typecheck
 pnpm check
+pnpm skills lint skills/
+pnpm test
 pnpm pack --dry-run
 ```
 
@@ -67,3 +70,20 @@ The check parses YAML frontmatter and validates the UI builder's `name`, `descri
 
 <!-- context-drift-ignore-next-line CD001 -->
 Repo policy: the `version` in each `SKILL.md` must match the version in `package.json`. Bump both together or use Changesets so the release tooling keeps them in sync.
+
+## Skill lint
+
+Run the linter against `skills/` to validate YAML frontmatter, directory/version consistency, and Markdown structure with file/line diagnostics and suggested fixes:
+
+```bash
+pnpm build
+pnpm skills lint skills/
+```
+
+Pass `--fix` to automatically fix supported issues (such as syncing `version` to `package.json`, trimming trailing whitespace, and normalizing trailing newlines):
+
+```bash
+pnpm skills lint --fix skills/
+```
+
+Rules can be toggled (`"off"`, `"warn"`, `"error"`, or boolean) in `.skillslintrc.json` or via `--config <path>`. Pull requests touching `skills/` run this check automatically via `.github/workflows/skills-lint.yml`.

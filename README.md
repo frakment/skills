@@ -30,8 +30,10 @@ The skill file is available at `node_modules/@frakment/skills/skills/frakment-us
 
 ```bash
 pnpm install --frozen-lockfile
+pnpm build
 pnpm typecheck
 pnpm check
+pnpm skills lint skills/
 pnpm test
 pnpm pack --dry-run
 ```

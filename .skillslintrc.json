@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "frontmatter-present": "error",
+    "frontmatter-valid-yaml": "error",
+    "frontmatter-name-required": "error",
+    "frontmatter-name-format": "error",
+    "frontmatter-name-matches-dir": "error",
+    "frontmatter-description-required": "error",
+    "frontmatter-version-required": "error",
+    "frontmatter-version-matches-package": "error",
+    "frontmatter-metadata-object": "error",
+    "frontmatter-trust-tier": "error",
+    "structure-h1-required": "error",
+    "structure-when-to-load": "warn",
+    "structure-constraints": "warn",
+    "structure-no-empty-sections": "warn",
+    "structure-heading-hierarchy": "warn",
+    "structure-trailing-newline": "warn",
+    "structure-no-trailing-whitespace": "warn"
+  }
+}

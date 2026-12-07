@@ -19,9 +19,11 @@
     "LICENSE"
   ],
   "scripts": {
+    "build": "tsc",
     "changeset": "changeset",
     "check": "tsc && node .tmp/validate-skills.js",
     "release": "changeset publish",
+    "skills": "node .tmp/skills-cli.js",
     "test": "tsc && node --test",
     "typecheck": "tsc --noEmit",
     "version:packages": "changeset version && tsc && node .tmp/sync-skill-versions.js"
